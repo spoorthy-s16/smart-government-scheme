@@ -1,0 +1,349 @@
+HTML
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Government Scheme</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Government Scheme</h1>
+    <p>Empowering Citizens, Building a Better India</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#central">Central Schemes</a>
+    <a href="#state">State Schemes</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#about">About Us</a>
+</nav>
+<div class="page-layout">
+
+    <aside class="side-panel">
+        <h3>Digital India</h3>
+        <p>Easy access to government services.</p>
+
+        <h3>Farmer Welfare</h3>
+        <p>Discover schemes for farmers.</p>
+    </aside>
+
+    <main class="main-content">
+
+<section class="welcome" id= "home">
+    <h2>Welcome to Smart Government Scheme</h2>
+    <p>Find Government Schemes Across India</p>
+    <p>Discover Benefits | Check Eligibility | Apply Online</p>
+</section>
+<section id="central" class="search-box">
+    <h2>Central Government Schemes</h2>
+
+    <div class="scheme-grid">
+
+        <div class="scheme-card">
+            <h3>1. PM Kisan Samman Nidhi</h3>
+            <p>Provides ₹6,000 per year to eligible farmer families in three installments.</p>
+            <a href="https://pmkisan.gov.in/" target="_blank">Official Website</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>2. Ayushman Bharat PM-JAY</h3>
+            <p>Provides eligible families with health cover of up to ₹5 lakh per year for hospitalisation.</p>
+            <a href="https://pmjay.gov.in/" target="_blank">Official Website</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>3. Beti Bachao Beti Padhao</h3>
+            <p>Promotes the protection, education and empowerment of girls. It is an awareness programme, not a direct cash benefit scheme.</p>
+            <a href="https://www.wcd.gov.in/public/offerings/beti-bachao-beti-padhao-scheme" target="_blank">Official Website</a>
+        </div>
+
+    </div>
+</section>
+<section id="state" class="search-box">
+    <h2>Karnataka State Government Schemes</h2>
+
+    <div class="scheme-grid">
+
+        <div class="scheme-card">
+            <h3>1. Gruha Lakshmi Scheme</h3>
+            <p>Provides ₹2,000 monthly financial assistance to eligible women who are heads of households.</p>
+            <a href="https://sevasindhu.karnataka.gov.in/" target="_blank">Official Website</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>2. Gruha Jyothi Scheme</h3>
+            <p>Provides eligible domestic households with electricity benefits subject to scheme conditions.</p>
+            <a href="https://sevasindhu.karnataka.gov.in/" target="_blank">Official Website</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>3. Yuva Nidhi Scheme</h3>
+            <p>Provides unemployment assistance to eligible graduates and diploma holders, subject to conditions.</p>
+            <a href="https://sevasindhu.karnataka.gov.in/" target="_blank">Official Website</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>4. Shakti Scheme</h3>
+            <p><b>Benefits:</b> Free travel in eligible Karnataka government ordinary and express buses.</p>
+            <p><b>Eligibility:</b> Women who are residents of Karnataka, including eligible girls. Certain premium bus services are excluded.</p>
+            <p><b>How to Apply:</b> Carry valid government photo ID while travelling and check current scheme guidelines.</p>
+            <a href="https://bengaluruurban.nic.in/en/scheme/shakti-scheme/" target="_blank">Official Scheme Details</a>
+        </div>
+
+        <div class="scheme-card">
+            <h3>5. Anna Bhagya Scheme</h3>
+            <p><b>Benefits:</b> Food security support through the public distribution system.</p>
+            <p><b>Eligibility:</b> Eligible BPL and Antyodaya ration cardholder families.</p>
+            <p><b>How to Apply:</b> Check ration card and benefit details through the Karnataka Ahara Portal.</p>
+            <a href="https://ahara.karnataka.gov.in/" target="_blank">Official Ahara Portal</a>
+        </div>
+
+    </div>
+</section>
+<div class="search-box" id="search">
+    <h2>Search Government Schemes</h2>
+
+    <input type="text" id="searchInput"
+    placeholder="Enter scheme name...">
+
+    <button onclick="searchScheme()">Search</button>
+</div>
+
+
+<div id="result"></div>
+<h2>Find Eligible Government Schemes</h2>
+
+<div class="eligibility-box" id="eligibility">
+
+    <label>Enter Your Age:</label>
+    <input type="number" id="userAge" placeholder="Enter age">
+
+    <label>Select Occupation:</label>
+
+    <select id="occupation">
+        <option value="">Select Occupation</option>
+        <option value="farmer">Farmer</option>
+        <option value="student">Student</option>
+        <option value="worker">Worker</option>
+        <option value="other">Other</option>
+    </select>
+
+    <button onclick="checkEligibility()">
+        Check Eligibility
+    </button>
+
+    <div id="eligibilityResult"></div>
+
+</div>
+<script>
+
+const schemes = {
+    "pm kisan": {
+        name: "PM Kisan Samman Nidhi",
+        description: "Financial support for eligible farmer families.",
+        eligibility: "Eligible landholding farmer families, subject to exclusion rules.",
+        benefits: "₹6000 per year in three installments.",
+        apply: "https://pmkisan.gov.in/"
+    },
+
+    "ayushman bharat": {
+        name: "Ayushman Bharat PM-JAY",
+        description: "Health protection scheme for eligible families.",
+        eligibility: "Depends on government beneficiary criteria.",
+        benefits: "Health cover up to ₹5 lakh per eligible family per year.",
+        apply: "https://pmjay.gov.in/"
+    },
+
+    "beti bachao beti padhao": {
+        name: "Beti Bachao Beti Padhao",
+        description: "Promotes the protection, education and empowerment of girls.",
+        eligibility: "Focuses on the welfare and education of girls.",
+        benefits: "Awareness and support for girls' education and empowerment.",
+        apply: "https://www.wcd.gov.in/"
+    },
+
+    "gruha lakshmi": {
+        name: "Gruha Lakshmi Scheme",
+        description: "Karnataka government financial assistance scheme.",
+        eligibility: "Eligible women who are heads of households, subject to scheme rules.",
+        benefits: "₹2000 monthly assistance to eligible beneficiaries.",
+        apply: "https://sevasindhu.karnataka.gov.in/"
+    },
+
+    "gruha jyothi": {
+        name: "Gruha Jyothi Scheme",
+        description: "Karnataka household electricity benefit scheme.",
+        eligibility: "Eligible domestic electricity consumers, subject to scheme rules.",
+        benefits: "Electricity benefit up to the prescribed limit.",
+        apply: "https://sevasindhu.karnataka.gov.in/"
+    },
+
+    "yuva nidhi": {
+        name: "Yuva Nidhi Scheme",
+        description: "Karnataka unemployment assistance scheme.",
+        eligibility: "Eligible unemployed graduates and diploma holders, subject to conditions.",
+        benefits: "Financial assistance as prescribed by the scheme.",
+        apply: "https://sevasindhu.karnataka.gov.in/"
+    },
+
+    "shakti": {
+        name: "Shakti Scheme",
+        description: "Free bus travel benefit for eligible women residents of Karnataka.",
+        eligibility: "Eligible women and girls as per scheme rules.",
+        benefits: "Free travel in eligible Karnataka government buses.",
+        apply: "https://sevasindhu.karnataka.gov.in/"
+    },
+
+    "anna bhagya": {
+        name: "Anna Bhagya Scheme",
+        description: "Karnataka food security support scheme.",
+        eligibility: "Eligible BPL and Antyodaya ration cardholder families.",
+        benefits: "Food-grain or other prescribed food-security support.",
+        apply: "https://ahara.karnataka.gov.in/"
+    }
+};
+
+function searchScheme() {
+
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let result = document.getElementById("result");
+
+    if (input === "") {
+        result.innerHTML = "Please enter a scheme name.";
+        return;
+    }
+
+    let keywords = {
+        "PM Kisan Samman Nidhi": ["farmer", "agriculture", "pm kisan"],
+        "Ayushman Bharat PM-JAY": ["health", "hospital", "medical", "ayushman"],
+        "Beti Bachao Beti Padhao": ["girl", "education", "women"],
+        "Gruha Lakshmi Scheme": ["women", "financial assistance", "gruha lakshmi"],
+        "Gruha Jyothi Scheme": ["electricity", "power", "gruha jyothi"],
+        "Yuva Nidhi Scheme": ["unemployment", "graduate", "student", "yuva nidhi"],
+        "Shakti Scheme": ["bus", "free travel", "women", "shakti"],
+        "Anna Bhagya Scheme": ["ration", "food", "rice", "anna bhagya"]
+    };
+
+    let matches = Object.values(schemes).filter(scheme => {
+
+        let nameMatch = scheme.name.toLowerCase().includes(input);
+
+        let keywordMatch = (keywords[scheme.name] || [])
+            .some(word => word.includes(input));
+
+        return nameMatch || keywordMatch;
+    });
+
+    if (matches.length > 0) {
+
+        result.innerHTML = matches.map(scheme => `
+            <h2>${scheme.name}</h2>
+            <p><b>Description:</b> ${scheme.description}</p>
+            <p><b>Eligibility:</b> ${scheme.eligibility}</p>
+            <p><b>Benefits:</b> ${scheme.benefits}</p>
+            <p><b>Official Website:</b></p>
+            <a href="${scheme.apply}" target="_blank" rel="noopener">
+                Visit Official Website
+            </a>
+            <hr>
+        `).join("");
+
+    } else {
+        result.innerHTML = "No schemes found. Try another keyword.";
+    }
+}
+function checkEligibility() {
+
+    let age = Number(document.getElementById("userAge").value);
+    let occupation = document.getElementById("occupation").value;
+    let result = document.getElementById("eligibilityResult");
+
+    if (!Number.isInteger(age) || age <= 0 || age > 120 || !occupation) {
+        result.innerHTML = "Please enter a valid age and select your occupation.";
+        return;
+    }
+
+    if (occupation === "farmer") {
+
+        result.innerHTML = `
+            <h3>Farmer Government Schemes</h3>
+            <h4>PM Kisan Samman Nidhi</h4>
+            <p><b>Benefits:</b> ₹6000 per year in three installments.</p>
+            <p><b>Eligibility:</b> Eligible landholding farmer families, subject to exclusion rules.</p>
+            <a href="https://pmkisan.gov.in/" target="_blank">Visit PM Kisan Official Portal</a>
+        `;
+
+    } else if (occupation === "student") {
+
+        result.innerHTML = `
+            <h3>Student Government Schemes</h3>
+            <h4>National Scholarship Portal (NSP)</h4>
+            <p>Scholarship opportunities for eligible students.</p>
+            <a href="https://scholarships.gov.in/" target="_blank">Visit NSP Portal</a>
+            <hr>
+            <h4>Karnataka State Scholarship Portal (SSP)</h4>
+            <p>Scholarship opportunities subject to scheme conditions.</p>
+            <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank">Visit Karnataka SSP Portal</a>
+        `;
+
+    } else if (occupation === "worker") {
+
+        if (age < 16 || age > 59) {
+            result.innerHTML = `
+                <h3>e-Shram Age Requirement</h3>
+                <p>e-Shram registration is for eligible unorganised workers aged 16–59 years.</p>
+                <a href="https://eshram.gov.in/" target="_blank">Visit e-Shram Official Portal</a>
+            `;
+        } else {
+            result.innerHTML = `
+                <h3>Worker Government Schemes</h3>
+                <h4>e-Shram Portal</h4>
+                <p><b>Benefits:</b> Provides a UAN identity number and helps workers access welfare schemes.</p>
+                <p><b>Age:</b> ${age} years.</p>
+                <p><b>Eligibility:</b> Other prescribed conditions also apply.</p>
+                <a href="https://eshram.gov.in/" target="_blank">Visit e-Shram Official Portal</a>
+            `;
+        }
+
+    } else {
+
+        result.innerHTML = `
+            <h3>Government Schemes for Citizens</h3>
+            <h4>myScheme Portal</h4>
+            <p>Discover government schemes based on your details.</p>
+            <p><b>Note:</b> Eligibility depends on individual scheme conditions.</p>
+            <a href="https://www.myscheme.gov.in/" target="_blank">Visit myScheme Official Portal</a>
+        `;
+    }
+}
+document.getElementById("searchInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchScheme();
+    }
+});
+</script>
+</main>
+
+    <aside class="side-panel">
+        <h3>Education Support</h3>
+        <p>Explore scholarships and student schemes.</p>
+
+        <h3>Healthcare</h3>
+        <p>Find government health benefits.</p>
+    </aside>
+
+</div>
+<footer class="footer" id="about">
+    <h3>Smart Government Scheme</h3>
+    <p>Helping Citizens Discover Government Schemes Across India.</p>
+    <p>Explore Schemes | Check Eligibility | Apply Online</p>
+    <p>© 2026 Smart Government Scheme. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
