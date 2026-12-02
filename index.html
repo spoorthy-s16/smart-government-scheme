@@ -462,17 +462,96 @@ if (state === "") {
 }
     let schemes = [];
 
-    if (occupation === "student") {
+  if (occupation === "student") {
 
     let education = document.getElementById("education").value;
-    let course = document.getElementById("course").value;
+    let course = document.getElementById("course").value.trim();
     let year = document.getElementById("studyYear").value;
 
-    if (!education || !course.trim() || !year) {
+    if (!education || !course || !year) {
         result.innerHTML =
             "Please enter your education, course and studying year.";
         return;
     }
+
+    let courseText = course.toLowerCase();
+    let scholarships = [];
+
+    // General student scholarship portal
+    scholarships.push(`
+        <h4>National Scholarship Portal (NSP)</h4>
+        <p>Check scholarships matching your course, category,
+        income and other eligibility conditions.</p>
+        <a href="https://scholarships.gov.in/" target="_blank">
+            Official Scholarship Portal
+        </a>
+    `);
+
+    // Technical course scholarships
+    if (
+        courseText.includes("b.e") ||
+        courseText.includes("be") ||
+        courseText.includes("b.tech") ||
+        courseText.includes("btech") ||
+        courseText.includes("engineering") ||
+        courseText.includes("diploma") ||
+        courseText.includes("technical")
+    ) {
+        scholarships.push(`
+            <h4>AICTE Pragati Scholarship</h4>
+            <p>For eligible girl students in approved technical courses.
+            Check the current course, year and other scheme conditions.</p>
+
+            <h4>AICTE Saksham Scholarship</h4>
+            <p>For eligible students with disabilities in approved
+            technical courses. Conditions apply.</p>
+        `);
+    }
+
+    // College / university-level study
+    if (
+        education === "Degree" ||
+        education === "Post Graduation" ||
+        education === "Diploma"
+    ) {
+        scholarships.push(`
+            <h4>PM-USP Scholarship</h4>
+            <p>May be relevant for eligible college and university
+            students. Check academic performance, income and current
+            scheme conditions.</p>
+        `);
+    }
+
+    // Karnataka scholarships
+    if (state === "karnataka") {
+        scholarships.push(`
+            <h3>Karnataka Scholarship Opportunities</h3>
+
+            <h4>SSP Post-Matric Scholarship</h4>
+            <p>May apply to eligible students in applicable categories
+            studying post-matric courses.</p>
+
+            <h4>Vidyasiri Scholarship</h4>
+            <p>Check whether your course and personal details meet
+            the current Karnataka scheme conditions.</p>
+        `);
+    }
+
+    result.innerHTML = `
+        <h3>Scholarships Related to Your Details</h3>
+        <p><b>Education:</b> ${education}</p>
+        <p><b>Course:</b> ${course}</p>
+        <p><b>Studying Year:</b> ${year}</p>
+
+        ${scholarships.join("")}
+
+        <p><b>Note:</b> These are possible matches, not confirmed
+        eligibility. Course alone is not enough; category, income,
+        marks, gender and other official conditions may matter.</p>
+    `;
+
+    return;
+}
 
     let scholarships = [];
 
