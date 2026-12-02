@@ -6,7 +6,7 @@ HTML
     <title>Smart Government Scheme</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<meta name="google-site-verification" content="558DuF0v3JBsRMO3j_1Fj40ZrnXAXcc-4UCS8OJBmoM" />
+
 <body>
 
 <header>
@@ -122,23 +122,87 @@ HTML
     <label>Enter Your Age:</label>
     <input type="number" id="userAge" placeholder="Enter age">
 
-    <label>Select Occupation:</label>
-
-    <select id="occupation">
-        <option value="">Select Occupation</option>
-        <option value="farmer">Farmer</option>
+    <label>Select Applicant Category:</label>
+    <select id="occupation" onchange="showDetails()">
+        <option value="">Select Category</option>
         <option value="student">Student</option>
+        <option value="farmer">Farmer</option>
         <option value="worker">Worker</option>
+        <option value="women">Women</option>
+        <option value="senior">Senior Citizen</option>
         <option value="other">Other</option>
     </select>
 
+    <div id="extraDetails"></div>
+
+    <label>Select Caste / Category:</label>
+    <select id="caste">
+        <option value="">Select Category</option>
+        <option value="general">General</option>
+        <option value="sc">SC</option>
+        <option value="st">ST</option>
+        <option value="obc">OBC</option>
+        <option value="other">Other</option>
+        <option value="na">Prefer not to say</option>
+    </select>
+
+    <label>Annual Family Income (₹):</label>
+    <input type="number" id="income"
+           placeholder="Enter annual income">
+
+    <label>Select State:</label>
+    <label>Select State / Union Territory:</label>
+
+<select id="applicantState">
+    <option value="">Select State / UT</option>
+
+    <option value="andhra-pradesh">Andhra Pradesh</option>
+    <option value="arunachal-pradesh">Arunachal Pradesh</option>
+    <option value="assam">Assam</option>
+    <option value="bihar">Bihar</option>
+    <option value="chhattisgarh">Chhattisgarh</option>
+    <option value="goa">Goa</option>
+    <option value="gujarat">Gujarat</option>
+    <option value="haryana">Haryana</option>
+    <option value="himachal-pradesh">Himachal Pradesh</option>
+    <option value="jharkhand">Jharkhand</option>
+    <option value="karnataka">Karnataka</option>
+    <option value="kerala">Kerala</option>
+    <option value="madhya-pradesh">Madhya Pradesh</option>
+    <option value="maharashtra">Maharashtra</option>
+    <option value="manipur">Manipur</option>
+    <option value="meghalaya">Meghalaya</option>
+    <option value="mizoram">Mizoram</option>
+    <option value="nagaland">Nagaland</option>
+    <option value="odisha">Odisha</option>
+    <option value="punjab">Punjab</option>
+    <option value="rajasthan">Rajasthan</option>
+    <option value="sikkim">Sikkim</option>
+    <option value="tamil-nadu">Tamil Nadu</option>
+    <option value="telangana">Telangana</option>
+    <option value="tripura">Tripura</option>
+    <option value="uttar-pradesh">Uttar Pradesh</option>
+    <option value="uttarakhand">Uttarakhand</option>
+    <option value="west-bengal">West Bengal</option>
+
+    <option value="andaman-nicobar">Andaman and Nicobar Islands</option>
+    <option value="chandigarh">Chandigarh</option>
+    <option value="dadra-nagar-haveli-daman-diu">
+        Dadra and Nagar Haveli and Daman and Diu
+    </option>
+    <option value="delhi">Delhi</option>
+    <option value="jammu-kashmir">Jammu and Kashmir</option>
+    <option value="ladakh">Ladakh</option>
+    <option value="lakshadweep">Lakshadweep</option>
+    <option value="puducherry">Puducherry</option>
+</select>
     <button onclick="checkEligibility()">
-        Check Eligibility
+        Find Eligible Schemes
     </button>
 
     <div id="eligibilityResult"></div>
 
-</div>
+
 <script>
 
 const schemes = {
@@ -258,75 +322,286 @@ function searchScheme() {
         result.innerHTML = "No schemes found. Try another keyword.";
     }
 }
-function checkEligibility() {
+function showDetails() {
+
+    let category = document.getElementById("occupation").value;
+    let details = document.getElementById("extraDetails");
+
+    if (category === "student") {
+
+        details.innerHTML = `
+            <label>Education Level:</label>
+            <select id="education">
+                <option value="">Select Education</option>
+                <option>10th</option>
+                <option>PUC</option>
+                <option>Diploma</option>
+                <option>Degree</option>
+                <option>Post Graduation</option>
+                <option>Other</option>
+            </select>
+
+            <label>Course Name:</label>
+            <input type="text" id="course"
+                   placeholder="Example: B.E., B.Com">
+
+            <label>Studying Year:</label>
+            <select id="studyYear">
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>Other</option>
+            </select>
+        `;
+
+    } else if (category === "farmer") {
+
+        details.innerHTML = `
+            <label>Land Ownership:</label>
+            <select id="land">
+                <option value="">Select</option>
+                <option value="yes">Own Land</option>
+                <option value="no">No Land</option>
+                <option value="leased">Leased Land</option>
+            </select>
+
+            <label>Land Size (Acres):</label>
+            <input type="number" id="landSize"
+                   placeholder="Enter land size">
+        `;
+
+    } else if (category === "worker") {
+
+        details.innerHTML = `
+            <label>Worker Type:</label>
+            <select id="workerType">
+                <option value="">Select</option>
+                <option>Unorganised Worker</option>
+                <option>Construction Worker</option>
+                <option>Organised Worker</option>
+                <option>Other</option>
+            </select>
+
+            <label>Labour Card:</label>
+            <select id="labourCard">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        `;
+
+    } else if (category === "women") {
+
+        details.innerHTML = `
+            <label>Occupation:</label>
+            <select id="womenOccupation">
+                <option value="">Select</option>
+                <option>Student</option>
+                <option>Employed</option>
+                <option>Unemployed</option>
+                <option>Homemaker</option>
+                <option>Other</option>
+            </select>
+        `;
+
+    } else if (category === "senior") {
+
+        details.innerHTML = `
+            <label>Pension Status:</label>
+            <select id="pension">
+                <option value="">Select</option>
+                <option>Receiving Pension</option>
+                <option>Not Receiving Pension</option>
+            </select>
+        `;
+
+    } else {
+        details.innerHTML = "";
+    }
+}
+
+        
+   function checkEligibility() {
 
     let age = Number(document.getElementById("userAge").value);
     let occupation = document.getElementById("occupation").value;
+    let caste = document.getElementById("caste").value;
+    let income = Number(document.getElementById("income").value);
+ let stateSelect = document.getElementById("applicantState");
+let state = stateSelect.value;
     let result = document.getElementById("eligibilityResult");
 
-    if (!Number.isInteger(age) || age <= 0 || age > 120 || !occupation) {
-        result.innerHTML = "Please enter a valid age and select your occupation.";
+  if (document.getElementById("userAge").value.trim() === "") {
+    result.innerHTML = "Please enter your age.";
+    return;
+}
+if (!Number.isInteger(age) || age <= 0 || age > 120) {
+    result.innerHTML = "Enter a valid age (1–120).";
+    return;
+}
+if (!occupation) {
+    result.innerHTML = "Please select Applicant Category.";
+    return;
+}
+if (!caste) {
+    result.innerHTML = "Please select Caste / Category.";
+    return;
+}
+if (document.getElementById("income").value.trim() === "") {
+    result.innerHTML = "Please enter Annual Family Income.";
+    return;
+}
+if (!Number.isFinite(income) || income < 0) {
+    result.innerHTML = "Enter a valid income.";
+    return;
+}
+if (state === "") {
+    result.innerHTML = "Please select State / UT.";
+    return;
+}
+    let schemes = [];
+
+    if (occupation === "student") {
+
+    let education = document.getElementById("education").value;
+    let course = document.getElementById("course").value;
+    let year = document.getElementById("studyYear").value;
+
+    if (!education || !course.trim() || !year) {
+        result.innerHTML =
+            "Please enter your education, course and studying year.";
         return;
     }
 
-    if (occupation === "farmer") {
+    let scholarships = [];
 
-        result.innerHTML = `
-            <h3>Farmer Government Schemes</h3>
-            <h4>PM Kisan Samman Nidhi</h4>
-            <p><b>Benefits:</b> ₹6000 per year in three installments.</p>
-            <p><b>Eligibility:</b> Eligible landholding farmer families, subject to exclusion rules.</p>
-            <a href="https://pmkisan.gov.in/" target="_blank">Visit PM Kisan Official Portal</a>
-        `;
+    // Central Government Scholarships
+    scholarships.push(`
+        <h3>Central Government Scholarships</h3>
 
-    } else if (occupation === "student") {
+        <h4>1. National Scholarship Portal Scholarships</h4>
+        <p>Scholarships for eligible students based on their course,
+        category, income and other conditions.</p>
 
-        result.innerHTML = `
-            <h3>Student Government Schemes</h3>
-            <h4>National Scholarship Portal (NSP)</h4>
-            <p>Scholarship opportunities for eligible students.</p>
-            <a href="https://scholarships.gov.in/" target="_blank">Visit NSP Portal</a>
-            <hr>
-            <h4>Karnataka State Scholarship Portal (SSP)</h4>
-            <p>Scholarship opportunities subject to scheme conditions.</p>
-            <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank">Visit Karnataka SSP Portal</a>
-        `;
+        <h4>2. PM-USP Scholarship</h4>
+        <p>For eligible college and university students.
+        Academic performance and family income conditions apply.</p>
+
+        <h4>3. AICTE Pragati Scholarship</h4>
+        <p>For eligible girl students pursuing approved technical
+        courses, subject to scheme conditions.</p>
+
+        <h4>4. AICTE Saksham Scholarship</h4>
+        <p>For eligible students with disabilities pursuing
+        approved technical courses.</p>
+    `);
+
+    // Karnataka Government Scholarships
+    if (state === "karnataka") {
+
+        scholarships.push(`
+            <h3>Karnataka Government Scholarships</h3>
+
+            <h4>5. SSP Post-Matric Scholarship</h4>
+            <p>For eligible students belonging to applicable
+            categories studying post-matric courses.</p>
+
+            <h4>6. Vidyasiri Scholarship</h4>
+            <p>For eligible students under applicable Karnataka
+            scholarship rules.</p>
+        `);
+    }
+
+    result.innerHTML = `
+        <h3>Potential Scholarship Opportunities</h3>
+
+        <p><b>Education:</b> ${education}</p>
+        <p><b>Course:</b> ${course}</p>
+        <p><b>Studying Year:</b> ${year}</p>
+
+        ${scholarships.join("")}
+
+        <p><b>Important:</b> These are potential scholarship
+        options, not confirmed eligibility. Exact eligibility
+        depends on the official scheme rules.</p>
+    `;
+
+    return;
+}
+
+    } else if (occupation === "farmer") {
+
+        let land = document.getElementById("land").value;
+
+        if (!land) {
+            result.innerHTML = "Please select land ownership.";
+            return;
+        }
+
+        schemes.push(`
+            <h3>Farmer Scheme Opportunities</h3>
+            <p>PM Kisan eligibility depends on land records and exclusion rules.</p>
+            <a href="https://pmkisan.gov.in/" target="_blank">
+                PM Kisan Official Portal
+            </a>
+        `);
 
     } else if (occupation === "worker") {
 
-        if (age < 16 || age > 59) {
-            result.innerHTML = `
-                <h3>e-Shram Age Requirement</h3>
-                <p>e-Shram registration is for eligible unorganised workers aged 16–59 years.</p>
-                <a href="https://eshram.gov.in/" target="_blank">Visit e-Shram Official Portal</a>
-            `;
-        } else {
-            result.innerHTML = `
-                <h3>Worker Government Schemes</h3>
-                <h4>e-Shram Portal</h4>
-                <p><b>Benefits:</b> Provides a UAN identity number and helps workers access welfare schemes.</p>
-                <p><b>Age:</b> ${age} years.</p>
-                <p><b>Eligibility:</b> Other prescribed conditions also apply.</p>
-                <a href="https://eshram.gov.in/" target="_blank">Visit e-Shram Official Portal</a>
-            `;
+        let workerType = document.getElementById("workerType").value;
+
+        if (!workerType) {
+            result.innerHTML = "Please select worker type.";
+            return;
         }
+
+        schemes.push(`
+            <h3>Worker Scheme Opportunities</h3>
+            <a href="https://eshram.gov.in/" target="_blank">
+                e-Shram Official Portal
+            </a>
+        `);
+
+    } else if (occupation === "women") {
+
+        schemes.push(`
+            <h3>Women Welfare Schemes</h3>
+            <a href="https://sevasindhu.karnataka.gov.in/" target="_blank">
+                Karnataka Seva Sindhu Portal
+            </a>
+        `);
+
+    } else if (occupation === "senior") {
+
+        schemes.push(`
+            <h3>Senior Citizen Scheme Opportunities</h3>
+            <a href="https://www.myscheme.gov.in/" target="_blank">
+                myScheme Official Portal
+            </a>
+        `);
 
     } else {
 
-        result.innerHTML = `
+        schemes.push(`
             <h3>Government Schemes for Citizens</h3>
-            <h4>myScheme Portal</h4>
-            <p>Discover government schemes based on your details.</p>
-            <p><b>Note:</b> Eligibility depends on individual scheme conditions.</p>
-            <a href="https://www.myscheme.gov.in/" target="_blank">Visit myScheme Official Portal</a>
-        `;
+            <a href="https://www.myscheme.gov.in/" target="_blank">
+                myScheme Official Portal
+            </a>
+        `);
     }
+
+    result.innerHTML = `
+        <h3>Scheme Search Results</h3>
+        <p><b>Age:</b> ${age}</p>
+        <p><b>Category:</b> ${occupation}</p>
+        <p><b>State:</b> ${state}</p>
+        ${schemes.join("")}
+        <p><b>Note:</b> These are relevant scheme portals, not confirmed
+        eligibility results. Verify the scheme's official conditions.</p>
+    `;
 }
-document.getElementById("searchInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchScheme();
-    }
-});
 </script>
 </main>
 
